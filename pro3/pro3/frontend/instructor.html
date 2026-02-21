@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adaptive Learning - Instructor</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Instructor Dashboard</h1>
+      <p>Control adaptive rules and review learning analytics.</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Adaptive Policy</h2>
+        <div class="grid">
+          <label>
+            Course ID
+            <input id="policy-course" type="number" min="1" value="1" />
+          </label>
+          <label>
+            Mastery Threshold
+            <input id="policy-threshold" type="number" min="0" max="1" step="0.05" value="0.75" />
+          </label>
+          <label>
+            Allow Skip
+            <select id="policy-skip">
+              <option value="false">No</option>
+              <option value="true">Yes</option>
+            </select>
+          </label>
+        </div>
+        <button id="save-policy">Save Policy</button>
+        <p class="muted" id="policy-status"></p>
+      </section>
+
+      <section class="card">
+        <h2>Analytics Overview</h2>
+        <button id="load-overview">Load Overview</button>
+        <div id="overview" class="panel muted">No analytics yet.</div>
+      </section>
+
+      <section class="card">
+        <h2>Skill Analytics</h2>
+        <label>
+          Skill ID
+          <input id="skill-id" type="number" min="1" />
+        </label>
+        <button id="load-skill">Load Skill Analytics</button>
+        <div id="skill-analytics" class="panel muted">Enter a skill ID.</div>
+      </section>
+
+      <section class="card">
+        <h2>Item Analytics</h2>
+        <label>
+          Item ID
+          <input id="item-id" type="number" min="1" />
+        </label>
+        <button id="load-item">Load Item Analytics</button>
+        <div id="item-analytics" class="panel muted">Enter an item ID.</div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Return to <a href="index.html">Learner view</a>.</p>
+    </footer>
+
+    <script src="instructor.js"></script>
+  </body>
+</html>

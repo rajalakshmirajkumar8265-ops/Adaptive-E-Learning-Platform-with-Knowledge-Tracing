@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adaptive Learning - Learner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Adaptive Learning Platform</h1>
+      <p>Personalized practice powered by mastery prediction.</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Learner Setup</h2>
+        <div class="grid">
+          <div>
+            <h3>Create Learner</h3>
+            <label>
+              Name
+              <input id="learner-name" type="text" placeholder="Taylor" />
+            </label>
+            <label>
+              Email
+              <input id="learner-email" type="email" placeholder="taylor@example.com" />
+            </label>
+            <button id="create-learner">Create Learner</button>
+            <p class="muted" id="created-learner"></p>
+          </div>
+          <div>
+            <h3>Existing Learner</h3>
+            <label>
+              Learner ID
+              <input id="learner-id" type="number" min="1" placeholder="1" />
+            </label>
+            <label>
+              Course ID
+              <input id="course-id" type="number" min="1" placeholder="1" value="1" />
+            </label>
+            <button id="load-mastery">Load Mastery</button>
+            <div class="pill" id="mastery-output">No mastery loaded.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Next Recommendation</h2>
+        <button id="get-recommendation">Get Next Item</button>
+        <div id="recommendation" class="panel">
+          <p class="muted">No recommendation yet.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Submit Response</h2>
+        <div class="grid">
+          <label>
+            Correct?
+            <select id="response-correct">
+              <option value="true">Correct</option>
+              <option value="false">Incorrect</option>
+            </select>
+          </label>
+          <label>
+            Time (ms)
+            <input id="response-time" type="number" min="0" value="45000" />
+          </label>
+          <label>
+            Attempts
+            <input id="response-attempts" type="number" min="1" value="1" />
+          </label>
+          <label>
+            Hint Used
+            <select id="response-hint">
+              <option value="false">No</option>
+              <option value="true">Yes</option>
+            </select>
+          </label>
+        </div>
+        <button id="submit-response">Submit Attempt</button>
+        <p class="muted" id="response-status"></p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Instructor tools available at <a href="instructor.html">Instructor Dashboard</a>.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
